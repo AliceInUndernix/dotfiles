@@ -2,7 +2,7 @@
  * ==========================================================================
  *  ZSA Moonlander (rev B), keymap "canary"
  *  Canary letter layout, built on optozorax's keymap libraries.
- *  Version 111 (the latest; earlier drafts were numbered 75..97, and 98
+ *  Version 112 (the latest; earlier drafts were numbered 75..97, and 98
  *  was dropped).
  * ==========================================================================
  *
@@ -289,44 +289,42 @@ enum custom_keycodes {
 #define D_TAG9  DWM_MOD(KC_9)
 #define D_ALL   DWM_MOD(KC_0)            // view all tags (Shift: window on all tags)
 
-// Launch and close
-#define D_TERM  DWM_MOD_SFT(KC_U)        // terminal, st (Super+Shift+u; version 104)
-#define D_ZOOM  DWM_MOD(KC_ENT)          // focused window to/from master (Super+Enter)
-#define D_RUN   DWM_MOD(KC_P)            // dmenu launcher (Super+p)
-#define D_SCRT  DWM_MOD(KC_GRV)          // scratchpad with tmux on/off (Super+`)
-#define D_SCRN  DWM_MOD(KC_N)            // scratchpad, plain st, on/off (Super+n; v99)
-#define D_WORD  DWM_MOD(KC_Y)            // steno word adder, steno -W (Super+y; v109)
-#define D_KILL  DWM_MOD_SFT(KC_C)        // close the window (Super+Shift+c), no Shift needed
-#define D_TMUX  DWM_MOD(KC_X)            // tmux: attach to the last session, or start one (Super+x;
-                                         //   Shift: always a new session)
-#define D_LOCK  DWM_MOD_SFT(KC_O)        // lock the screen, slock (Super+Shift+o; version 104)
-#define D_SUSP  LCTL(LSFT(KC_Z))         // suspend (Super+Ctrl+Shift+z; version 96)
+// Launch and close. Every letter below is the letter the physical key has
+// on layer 0 (Canary), and kwm's shortcut is the same letter (version 112).
+#define D_TERM  DWM_MOD(KC_T)            // terminal, st (Super+t)
+#define D_ZOOM  DWM_MOD(KC_M)            // focused window to/from master (Super+m)
+#define D_RUN   DWM_MOD(KC_C)            // kmenu, the program list (Super+c)
+#define D_SCRT  DWM_MOD(KC_R)            // scratchpad 1 on/off (Super+r)
+#define D_SCRN  DWM_MOD(KC_S)            // scratchpad 2 on/off (Super+s)
+#define D_QUIT  DWM_MOD_SFT(KC_Q)        // quit kwm (Super+Shift+q; sends the Shift itself)
+#define D_KILL  DWM_MOD_SFT(KC_K)        // close the window (Super+Shift+k), no Shift needed
+#define D_LOCK  DWM_MOD_SFT(KC_L)        // lock the screen, klock (Super+Shift+l)
+#define D_SUSP  LCTL(LSFT(KC_X))         // suspend (Super+Ctrl+Shift+x)
 // D_SHOT (plain Print, Flameshot's picker) is an own keycode in section 2,
-// because it has to let go of the held Super for a moment.
+// because it has to let go of the held Super for a moment. It is not on
+// the layer any more (version 112), nor are D_WORD and D_TMUX.
+#define D_WORD  DWM_MOD(KC_Y)            // steno word adder, steno -W (unused since v112)
+#define D_TMUX  DWM_MOD(KC_X)            // tmux (unused since v112)
 
-// Focus, stack and master area: dwm's default h j k l.
-// Hold Shift with Next / Prev to MOVE the window down / up the stack.
-#define D_MSTS  DWM_MOD(KC_H)            // shrink master area
-#define D_FOCN  DWM_MOD(KC_J)            // focus next window (Shift: move it down)
-#define D_FOCP  DWM_MOD(KC_K)            // focus previous window (Shift: move it up)
-#define D_MSTG  DWM_MOD(KC_L)            // grow master area
-#define D_NMAI  DWM_MOD(KC_I)            // one more window in the master area
+// Focus, stack and master area. Hold Shift with Next / Prev to MOVE the
+// window down / up the stack.
+#define D_MSTS  DWM_MOD(KC_N)            // shrink master area
+#define D_FOCN  DWM_MOD(KC_E)            // focus next window (Shift: move it down)
+#define D_FOCP  DWM_MOD(KC_I)            // focus previous window (Shift: move it up)
+#define D_MSTG  DWM_MOD(KC_A)            // grow master area
+#define D_NMAI  DWM_MOD(KC_F)            // one more window in the master area
 #define D_NMAD  DWM_MOD(KC_D)            // one fewer window in the master area
 
-// Layouts
-#define D_TILE  DWM_MOD(KC_T)            // tiled
-#define D_FLOT  DWM_MOD(KC_F)            // floating
-#define D_MONO  DWM_MOD(KC_M)            // monocle (one window fills the screen)
-#define D_DECK  DWM_MOD(KC_R)            // doubledeck
-#define D_MDCK  DWM_MOD(KC_E)            // masterdeck (version 105)
-#define D_TFLT  DWM_MOD_SFT(KC_SPC)      // float / unfloat the focused window
-#define D_STKY  DWM_MOD(KC_S)            // pin / unpin the window on its tag (Super+s;
-                                         //   Shift: on every tag, Super+Shift+s)
+// Layouts (kwm has tile and monocle only; the others were dropped)
+#define D_TILE  DWM_MOD(KC_P)            // tiled
+#define D_MONO  DWM_MOD(KC_Y)            // monocle (one window fills the screen)
+#define D_TFLT  DWM_MOD(KC_W)            // float / unfloat the focused window
+#define D_STKY  DWM_MOD(KC_Z)            // pin / unpin the window (floats above all)
 #define D_BAR   DWM_MOD(KC_B)            // show / hide the bar
 
 // Monitors (hold Shift too to send the window to the other monitor)
-#define D_MONP  DWM_MOD(KC_COMM)         // focus previous monitor
-#define D_MONN  DWM_MOD(KC_DOT)          // focus next monitor
+#define D_MONP  DWM_MOD(KC_U)            // focus previous monitor
+#define D_MONN  DWM_MOD(KC_O)            // focus next monitor
 
 /*
  * TMUX KEYS
@@ -637,73 +635,38 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * LAYER 6: dwm  (hold the right lower-row key next to Alt)
      *
      * Holding the layer key also holds Super (see section 3), so every key
-     * here is Super + that key, and each dwm shortcut is one key.
-     * Matches dwm/config.h in the dotfiles (checked 2026-11-18).
-     * Layout chosen by the owner key by key (version 90). Version 91: Kill,
-     * Menu and the new Tmux key on the home row, Web moved up to the top row.
-     * Version 92: Stky on the empty key left of TFlt.
-     * Version 96: Stky pins on the window's own tag, with Shift on every
-     * tag; Susp sends Super+Ctrl+Shift+z (dwm moved suspend off Super+
-     * Shift+s so that Shift+Stky can't suspend).
-     * Version 97: Stky and TFlt swapped (Stky is used far more often).
-     * Version 99: Web, Mix and Top removed. Lock and Susp on the left
-     * pinky, Kill on the right pinky above Shot, Tmux under Bar, and two
-     * scratchpads: STmx (tmux, Super+`) and Scr (plain st, Super+n).
-     * Version 100: left-hand tags reversed to Tag6 Tag7 Tag8 Tag9 All, so
-     * each hand counts from its pinky (Tag1 right pinky, Tag6 left pinky)
-     * and the hardest keys, the inner index ones, get Tag5 and All.
-     * Version 104: Shift on a key never does an unrelated thing. Shift+
-     * Shrk / Grow move the border between stacked windows (dwm moved
-     * lock off Super+Shift+l, and restart off Super+Shift+r to Super+
-     * Ctrl+Shift+r). Term sends Super+Shift+u and Lock Super+Shift+o,
-     * letters no other key here sends, so Shift on Zoom
-     * (Super+Shift+Enter) does nothing. The number row is off (--): its
-     * marks are Shift+digit, which would move the window to a tag.
-     * Version 105: Flt (rarely used) and Mono up on the number row, Tile
-     * above Term, Deck above STmx, the new MDck (masterdeck, Super+e)
-     * above Scr, and TFlt moved over to the left hand above Menu.
+     * here is Super + that key. The window manager is kwm (version 112).
+     * Every key is the letter it has on layer 0: Menu is on the c key and
+     * sends Super+c, Term is on t, and so on. Keys that are not letter keys
+     * on layer 0 got letters no other key uses: Lock l, Kill k, Cnt- d,
+     * Susp x, Quit q. The keys of the old dwm layer that kwm does not have
+     * (Flt, Deck, MDck, Tmux, Word, Shot) are gone.
      *
-     * number   --   Flt  Mono --   --   --   --       --   --   --   --   --   --   --
-     * top      --   TFlt Deck MDck Tile Bar  --       --   Stky Mst+ Mon> Mon< Mst- --
-     * home     Lock Menu STmx Scr  Term Tmux Word     --   Zoom Shrk Next Prev Grow Kill
-     * bottom   Susp Tag6 Tag7 Tag8 Tag9 All                Tag5 Tag4 Tag3 Tag2 Tag1 Shot
+     * number   Quit --   --   --   --   --   --       --   --   --   --   --   --   --
+     * top      --   TFlt --   Mono Tile Bar  --       --   Stky Cnt+ Mon> Mon< Cnt- --
+     * home     Lock Menu STmx Scr  Term --   --       --   Zoom Shrk Next Prev Grow Kill
+     * bottom   Susp Tag6 Tag7 Tag8 Tag9 All                Tag5 Tag4 Tag3 Tag2 Tag1 --
      * lower    __   __   __   __   __   __          __   (held)
      * thumbs                  Shift __   --          __   __   __
      *   (__ = same as layer 0, so Ctrl and Alt still work; -- = nothing)
      *
-     * Shrk Next Prev Grow sit where the red layer has its arrows (Left Down
-     * Up Right), like h j k l. The tags are on the bottom row like the red
-     * layer's digits, but each hand counts from its pinky: Tag1 is the
-     * right pinky, Tag6 the left pinky, All (0) the left inner index key.
-     *
-     *   Tag1..9  go to tag 1..9 (Super+1..9)    All   view all tags (Super+0)
-     *   Shrk Grow  master area smaller / bigger (Super+h / l)
-     *   Next Prev  focus next / previous window (Super+j / k)
-     *   Zoom     window to/from master (Super+Enter)
-     *   Mst+ Mst-  one more / fewer window in master (Super+i / d)
-     *   Mon< Mon>  focus previous / next monitor (Super+, .)
-     *   TFlt     float / unfloat the window (Super+Shift+Space)
-     *   Stky     pin / unpin the window: it floats and Next/Prev skip it.
-     *            Plain: only on its own tag (Super+s). With Shift: on
-     *            every tag (Super+Shift+s). Version 96
-     *   Flt Tile Deck Mono  floating / tiled / doubledeck / monocle (Super+f t r m)
-     *   MDck     masterdeck: master windows stacked, the rest tiled (Super+e)
+     *   Tag1..9  view tag 1..9 (Super+1..9)     All   view all tags (Super+0)
+     *   Shrk Grow  master area smaller / bigger (Super+n / a)
+     *   Next Prev  focus next / previous window (Super+e / i)
+     *   Zoom     window to/from master (Super+m)
+     *   Cnt+ Cnt-  one more / fewer window in master (Super+f / d)
+     *   Mon< Mon>  focus previous / next monitor (Super+u / o)
+     *   TFlt     float / unfloat the window (Super+w)
+     *   Stky     pin / unpin the window: it floats above all and Next/Prev
+     *            skip it (Super+z)
+     *   Tile Mono  tiled / monocle layout (Super+p / y)
      *   Bar      show/hide bar (Super+b)
-     *   Kill     close the window (sends Super+Shift+c itself, no Shift
-     *            needed; version 91)
-     *   Tmux     st with tmux: attaches to the last session, or starts one
-     *            if there is none (Super+x). With Shift: always a new
-     *            session (Super+Shift+x)
-     *   Menu     dmenu (Super+p)                Term  st (Super+Shift+u)
-     *   STmx     scratchpad with tmux (Super+`)
-     *   Scr      scratchpad, plain st (Super+n; version 99)
-     *   Word     scratchpad that adds a steno word: the last word you
-     *            wrote, its sound and outlines; stroke the outline and it
-     *            saves and closes (Super+y, steno -W; version 109)
-     *   Shot     Flameshot picker (plain Print; Ctrl+A in it takes the whole screen)
-     *   Lock     slock (Super+Shift+o; sends the Shift itself)
-     *   Susp     suspend (sends Super+Ctrl+Shift+z itself, no Shift needed;
-     *            version 96)
+     *   Menu     kmenu (Super+c)                Term  st (Super+t)
+     *   STmx Scr  scratchpads 1 / 2 (Super+r / s)
+     *   Kill     close the window (sends Super+Shift+k itself)
+     *   Lock     klock (sends Super+Shift+l itself)
+     *   Susp     suspend (sends Super+Ctrl+Shift+x itself)
+     *   Quit     quit kwm (sends Super+Shift+q itself)
      *
      * Shift versions: hold Shift as well. Either Shift works: right thumb 1
      * (normal Shift), or left thumb 1 (Space on layer 0), which is a plain
@@ -713,19 +676,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * switch steno on by accident. With Shift:
      *   Tag1..9  move the window to that tag    All   window on all tags
      *   Next Prev  move the window down / up the stack
-     *   Shrk Grow  move the border under the window up / down (the last
-     *            window of a column: the border above it). Version 104
+     *   Shrk Grow  move the border under the window up / down: the height
+     *            weight of the window (the last window of a column: the
+     *            border above it)
      *   Mon< Mon>  send the window to that monitor
-     *   Tmux     a new tmux session
-     *   Stky     pin the window on every tag
      * Ctrl versions of the tags (Super+Ctrl+1..9: show that tag as well)
      * work by holding the big Ctrl key too.
      */
     [L_DWM] = LAYOUT_moonlander(
-        KC_NO,   D_FLOT,  D_MONO,  KC_NO,   KC_NO,   KC_NO,   KC_NO,        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   D_TFLT,  D_DECK,  D_MDCK,  D_TILE,  D_BAR,   KC_NO,        KC_NO,   D_STKY,  D_NMAI,  D_MONN,  D_MONP,  D_NMAD,  KC_NO,
-        D_LOCK,  D_RUN,   D_SCRT,  D_SCRN,  D_TERM,  D_TMUX,  D_WORD,       KC_NO,   D_ZOOM,  D_MSTS,  D_FOCN,  D_FOCP,  D_MSTG,  D_KILL,
-        D_SUSP,  D_TAG6,  D_TAG7,  D_TAG8,  D_TAG9,  D_ALL,                 D_TAG5,  D_TAG4,  D_TAG3,  D_TAG2,  D_TAG1,  D_SHOT,
+        D_QUIT,  KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+        KC_NO,   D_TFLT,  KC_NO,   D_MONO,  D_TILE,  D_BAR,   KC_NO,        KC_NO,   D_STKY,  D_NMAI,  D_MONN,  D_MONP,  D_NMAD,  KC_NO,
+        D_LOCK,  D_RUN,   D_SCRT,  D_SCRN,  D_TERM,  KC_NO,   KC_NO,        KC_NO,   D_ZOOM,  D_MSTS,  D_FOCN,  D_FOCP,  D_MSTG,  D_KILL,
+        D_SUSP,  D_TAG6,  D_TAG7,  D_TAG8,  D_TAG9,  D_ALL,                 D_TAG5,  D_TAG4,  D_TAG3,  D_TAG2,  D_TAG1,  KC_NO,
         _______, _______, _______, _______, _______, _______,               _______, _______, _______, _______, _______, _______,
                                             KC_LSFT, _______, KC_NO,        _______, _______, _______
     ),

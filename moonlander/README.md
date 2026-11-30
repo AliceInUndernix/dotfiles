@@ -6,7 +6,7 @@ tested anywhere else. Read what a script does before you run it, and
 use it with care. Improvements are still welcome.
 
 A QMK layout for the ZSA Moonlander rev B: Canary letters, a steno
-layer (Gemini PR), a dwm layer, a tmux layer, a mouse layer, a
+layer (Gemini PR), a kwm layer, a tmux layer, a mouse layer, a
 function key layer and number-row punctuation combos. The comment at
 the top of `canary/keymap.c` explains every layer, and `layout.html`
 shows each one as key squares (plain HTML, no scripts; open it in a
@@ -20,7 +20,7 @@ any program that reads Gemini PR (Plover too) works with it.
 
 | Path | What it is |
 |---|---|
-| `canary/` | the layout (version 111): `keymap.c`, `config.h`, `rules.mk`, `keymap.json`, `mcuconf.h`, and the libraries it needs |
+| `canary/` | the layout (version 112): `keymap.c`, `config.h`, `rules.mk`, `keymap.json`, `mcuconf.h`, and the libraries it needs |
 | `build.sh` | sets up QMK, builds the firmware and flashes it |
 | `layout.html` | every layer as key squares, updated with every layout change |
 | `qmk.patch` | a small patch to ZSA's QMK that the libraries need |
