@@ -37,18 +37,19 @@ MOUSE_SHARED_EP = yes
 # The keyboard's chip has 7 USB endpoints (connections to the computer).
 # The Oryx module is not used any more (see keymap.json), so its raw HID
 # (2 endpoints) is gone. The count is now:
-#   keyboard 1 + shared (mouse and extra keys) 1 + steno serial port 3 = 5
-# Two endpoints are free. NKRO would also go on the shared endpoint (no
-# extra cost); console and WebUSB would take one each. The build stops
-# with an error if the 7 are ever exceeded.
+#   keyboard 1 + shared (mouse, extra keys, NKRO) 1 + steno serial port 3
+#   = 5
+# Two endpoints are free; console and WebUSB would take one each. The
+# build stops with an error if the 7 are ever exceeded.
 # Power, sleep and wake keys (KC_PWR and so on; media keys too):
 EXTRAKEY_ENABLE = yes
+# Unlimited simultaneous keys (without it: 6 keys + modifiers). On from
+# power-up through FORCE_NKRO in config.h:
+NKRO_ENABLE = yes
 # Debug text output:
 CONSOLE_ENABLE = no
 # Browser connection (was for Oryx live training):
 WEBUSB_ENABLE = no
-# Unlimited simultaneous keys (without it: 6 keys + modifiers):
-NKRO_ENABLE = no
 
 # --- Navigator trackpad ---
 # No ZSA Navigator is used. The ZSA Navigator module still expects a pointing

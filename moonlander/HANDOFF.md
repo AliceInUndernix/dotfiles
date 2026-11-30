@@ -211,8 +211,8 @@ suggest them again without asking:
   with Gentoo's arm-none-eabi-gcc 16 the firmware froze after 3-4 key
   presses on the owner's rev B; the same code built with gcc 13 works.
 - If double letters come back, raise `DEBOUNCE` in `config.h` (15 or 20).
-- USB endpoints: 7 on the chip; used: keyboard 1 + shared (mouse and extra
-  keys) 1 + steno 3 = 5 (the Oryx module and its 2 raw HID endpoints are
+- USB endpoints: 7 on the chip; used: keyboard 1 + shared (mouse, extra
+  keys, NKRO) 1 + steno 3 = 5 (the Oryx module and its 2 raw HID endpoints are
   gone, and the mouse shares the extra keys' endpoint).
 - **113:** layer 6: the empty key under L is Word (Super+l,
   kwm opens the steno word adder as a scratchpad). Mouse layer: the key
@@ -226,5 +226,7 @@ suggest them again without asking:
   endpoints; EXTRAKEY_ENABLE is now yes, so the power key (KC_PWR) really
   reaches the computer. Keymapp's live features no longer work; flashing
   does. The mouse is on the shared endpoint (MOUSE_SHARED_EP = yes;
-  ZSA's board file has it off), so 2 endpoints are free. Not built or
-  tried on the keyboard yet.
+  ZSA's board file has it off), so 2 endpoints are free. NKRO is on
+  (NKRO_ENABLE, FORCE_NKRO) and rides on the shared endpoint too. Built
+  for revb with ARM gcc 13.2 (2026-11-30, no warnings; endpoint numbers
+  checked: keyboard 1, shared 2, steno 3-5). Not tried on the keyboard yet.

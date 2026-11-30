@@ -11,6 +11,12 @@
 
 #pragma once
 
+/* --- NKRO ----------------------------------------------------------------
+ * Send any number of keys at once from power-up (NKRO_ENABLE in rules.mk),
+ * not only after a toggle key. BIOS menus that only know 6-key mode still
+ * get it: QMK falls back by itself. */
+#define FORCE_NKRO
+
 /* --- Key debounce (fixes "double taps") ---------------------------------
  * When a switch closes or opens, its metal contacts bounce for a few
  * milliseconds. Debounce means: only accept a key change once the switch
