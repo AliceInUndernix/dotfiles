@@ -215,8 +215,10 @@ suggest them again without asking:
   steno 3 = 7). Turning on NKRO, console, WebUSB or media keys needs one freed first.
 - **113 (latest):** layer 6: the empty key under L is Word (Super+l,
   kwm opens the steno word adder as a scratchpad). Mouse layer: the key
-  under `$` is the power key (KC_PWR, like a laptop's: elogind decides
-  what it does; the same press wakes a sleeping computer). While USB is
+  under `$` is Poff: it sends Super+Ctrl+Shift+p and kwm powers the
+  computer off (loginctl poweroff). A real power key (KC_PWR) needs
+  EXTRAKEY_ENABLE, and the USB endpoints are all used (rules.mk). Any key
+  wakes a sleeping computer. While USB is
   suspended (computer off or asleep) the lights stay on, very dim (PC_OFF_LEVEL in
   keymap.c); config.h has NO_SUSPEND_POWER_DOWN for it. Not tried on the
   keyboard yet.

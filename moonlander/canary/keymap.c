@@ -305,6 +305,10 @@ enum custom_keycodes {
 #define D_KILL  DWM_MOD_SFT(KC_K)        // close the window (Super+Shift+k), no Shift needed
 #define D_LOCK  DWM_MOD_SFT(KC_L)        // lock the screen, klock (Super+Shift+l)
 #define D_SUSP  LCTL(LSFT(KC_X))         // suspend (Super+Ctrl+Shift+x)
+// Power off, on the mouse layer (no Super held there, so it sends its own):
+// Super+Ctrl+Shift+p, which kwm turns into a power off. The keyboard has no
+// room for a real power key (see EXTRAKEY_ENABLE in rules.mk).
+#define D_POFF  LGUI(LCTL(LSFT(KC_P)))
 // D_SHOT (plain Print, Flameshot's picker) is an own keycode in section 2,
 // because it has to let go of the held Super for a moment. It is not on
 // the layer any more (version 112), nor is D_TMUX.
@@ -716,7 +720,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * tune this with the ACCEL_ numbers in section 7.
      */
     [L_MOUSE] = LAYOUT_moonlander(
-        _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, KC_PWR,
+        _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, D_POFF,
         _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
         _______, CTRL_0,  ALT_0,   WIN_0,   _______, _______, _______,      _______, _______, ACC_L,   ACC_D,   ACC_U,   ACC_R,   _______,
         _______, _______, _______, _______, _______, _______,               _______, KC_WH_L, KC_WH_D, KC_WH_U, KC_WH_R, _______,
