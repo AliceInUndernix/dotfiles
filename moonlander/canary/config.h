@@ -11,6 +11,12 @@
 
 #pragma once
 
+/* --- ZSA / Oryx ----------------------------------------------------------
+ * Lets ZSA's tools (Oryx, Keymapp) recognise and talk to the keyboard. */
+#define ORYX_CONFIGURATOR
+// FIRMWARE_VERSION is the layout id Oryx gave the base layout; leave it as is.
+#define FIRMWARE_VERSION u8"xbJpL/wy5xo"
+
 /* --- Key debounce (fixes "double taps") ---------------------------------
  * When a switch closes or opens, its metal contacts bounce for a few
  * milliseconds. Debounce means: only accept a key change once the switch

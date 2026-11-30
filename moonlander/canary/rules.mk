@@ -29,20 +29,23 @@ STENO_PROTOCOL = geminipr
 # --- Mouse layer (layer 7) ---
 # Mouse movement, wheel and clicks.
 MOUSEKEY_ENABLE = yes
+# ZSA gives the mouse its own USB endpoint. This puts it on the "shared"
+# endpoint instead, together with the extra keys below (power key).
+MOUSE_SHARED_EP = yes
 
 # --- USB endpoints ---
 # The keyboard's chip has 7 USB endpoints (connections to the computer).
-# The Oryx module is not used any more (see keymap.json), so its raw HID
-# (2 endpoints) is gone. The count is now:
-#   keyboard 1 + mouse 1 + extra keys 1 + steno serial port 3 = 6
-# One endpoint is free. Each feature below that is left off would take
-# one more (NKRO and the extra keys share one), and the build stops
-# with an error if the 7 are ever exceeded.
+# The count works out exactly:
+#   keyboard 1 + shared (mouse and extra keys) 1 + Oryx raw HID 2
+#   + steno serial port 3 = 7
+# so turning on any feature below that is left off will break the build or
+# the steno port (NKRO would share the "shared" endpoint, but is not
+# needed). The build stops with an error if the 7 are exceeded.
 # Power, sleep and wake keys (KC_PWR and so on; media keys too):
 EXTRAKEY_ENABLE = yes
 # Debug text output:
 CONSOLE_ENABLE = no
-# Browser connection (was for Oryx live training):
+# Browser connection (Oryx live training):
 WEBUSB_ENABLE = no
 # Unlimited simultaneous keys (without it: 6 keys + modifiers):
 NKRO_ENABLE = no
