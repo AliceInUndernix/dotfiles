@@ -9,15 +9,15 @@ libraries come from. This file adds the background and the history.
 
 | Path | What it is |
 |---|---|
-| `canary/keymap.c` | **Latest layout (version 111)** |
-| `canary/config.h` | Latest config (version 111): debounce, RGB, audio, combo limits |
-| `canary/rules.mk` | Latest build features (version 111): steno, mouse keys, USB endpoints |
+| `canary/keymap.c` | **Latest layout (version 112)** |
+| `canary/config.h` | Latest config (version 112): debounce, RGB, audio, combo limits |
+| `canary/rules.mk` | Latest build features (version 112): steno, mouse keys, USB endpoints |
 | `knowledge/canary/` | The first working canary keymap, kept as reference |
 | `knowledge/inspiration.md` | Link to the inspiration: https://github.com/optozorax/moonlander |
 | `build.sh` | Sets up QMK, builds and flashes (see README.md) |
 | `history/` | Every earlier numbered draft (keymap 75..86, config 71/81..86, rules 1/81..86), unchanged |
 
-`history/` stops at version 86; versions 87 to 111 are in the version history
+`history/` stops at version 86; versions 87 to 112 are in the version history
 below, and in git: up to 97 in the dotfiles repo, where the layout
 lived until 2026-11-15 (`git log -- moonlander/canary` there), and
 from then on here.
@@ -50,7 +50,7 @@ from then on here.
 | 2, 3 | unused, reserved by lang_shift | | off |
 | 4 | Red: brackets, arrows, digits | hold left thumb 2 | red |
 | 5 | Steno (GeminiPR, for Plover) | tap left thumb 3, tap again to leave | goldenrod |
-| 6 | dwm window manager (Super + key) | hold right lower key next to Alt | magenta |
+| 6 | kwm window manager (Super + key) | hold right lower key next to Alt | magenta |
 | 7 | Mouse with accelerating pointer | hold left lower key next to Ctrl | green |
 | 8 | Backlight, sound, LEDs, BOOT | tap far-left lower key | yellow |
 | 9 | tmux (Ctrl-b + a default tmux key) | hold right lower key next to DWM | cyan |
@@ -177,13 +177,24 @@ suggest them again without asking:
   type their own mark, in the order pressed; before, both were dropped
   (combo/src.c, `combo_flush_keys`). Real chords (`" + =` is `&`) still
   fire when their keys overlap within 50 ms.
-- **111 (latest):** no stuck Shift. 0.3 s after every key is let go,
+- **111:** no stuck Shift. 0.3 s after every key is let go,
   any modifier still held is released (the one-time Shift after `. `
   waits for its key as before). lang_shift's Shift counter can no
   longer wrap from 0 to 255, and letting go of Ctrl+Shift while a
   shifted key is down no longer leaves Shift held with nothing to
   release it. Before, the computer could type capitals until Caps Lock
   was pressed (Shift + Caps Lock gives small letters). No key moved.
+- **112 (latest):** the window manager is now kwm (the owner's own, in
+  place of dwm), and each key of layer 6 sends the letter that the same
+  physical key has on layer 0, with Super held: Menu Super+c, Term
+  Super+t, Scr Super+s, STmx Super+r, Tile Super+p, Mono Super+y, Bar
+  Super+b, Stky Super+z, TFlt Super+w, Zoom Super+m, Shrk Super+n, Grow
+  Super+a, Next Super+e, Prev Super+i, Cnt+ Super+f, Cnt- Super+d, Mon>
+  Super+o, Mon< Super+u. Keys that are not letter keys on layer 0 got
+  letters nobody else uses: Lock Super+Shift+l, Kill Super+Shift+k,
+  Susp Super+Ctrl+Shift+x. New key Quit (Super+Shift+q) on the very
+  top-left key. Mono moved to the left of Tile. Removed (kwm has no such
+  thing): Flt, Deck, MDck, Tmux, Word, Shot. Nothing else changed.
 - **config:** combo key count raised from 20 to 32 (by version 71); debounce
   raised to 12 ms against double letters (version 82). **rules:** unchanged in
   substance since the first numbered version (rules_1).
