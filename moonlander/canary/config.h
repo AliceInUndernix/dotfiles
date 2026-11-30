@@ -76,3 +76,9 @@
 #define COMBO_MAX_SIZE       4    // most keys in one chord (the ellipsis chord has 4)
 #define COMBO_STACK_MAX_SIZE 5    // how many chords can be in progress at the same time
 #define COMBO_WAIT_TIME      50   // ms to wait for the other keys of a chord
+/* --- Computer off or asleep -----------------------------------------------
+ * Keep the lights on (very dim, see PC_OFF_LEVEL in keymap.c) while USB is
+ * suspended, instead of QMK switching everything off. */
+#define NO_SUSPEND_POWER_DOWN
+
+

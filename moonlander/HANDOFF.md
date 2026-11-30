@@ -9,8 +9,8 @@ libraries come from. This file adds the background and the history.
 
 | Path | What it is |
 |---|---|
-| `canary/keymap.c` | **Latest layout (version 112)** |
-| `canary/config.h` | Latest config (version 112): debounce, RGB, audio, combo limits |
+| `canary/keymap.c` | **Latest layout (version 113)** |
+| `canary/config.h` | Latest config (version 113): debounce, RGB, audio, combo limits |
 | `canary/rules.mk` | Latest build features (version 112): steno, mouse keys, USB endpoints |
 | `knowledge/canary/` | The first working canary keymap, kept as reference |
 | `knowledge/inspiration.md` | Link to the inspiration: https://github.com/optozorax/moonlander |
@@ -184,7 +184,7 @@ suggest them again without asking:
   shifted key is down no longer leaves Shift held with nothing to
   release it. Before, the computer could type capitals until Caps Lock
   was pressed (Shift + Caps Lock gives small letters). No key moved.
-- **112 (latest):** the window manager is now kwm (the owner's own, in
+- **112:** the window manager is now kwm (the owner's own, in
   place of dwm), and each key of layer 6 sends the letter that the same
   physical key has on layer 0, with Super held: Menu Super+c, Term
   Super+t, Scr Super+s, STmx Super+r, Tile Super+p, Mono Super+y, Bar
@@ -213,3 +213,10 @@ suggest them again without asking:
 - If double letters come back, raise `DEBOUNCE` in `config.h` (15 or 20).
 - USB endpoints are used up exactly (keyboard 1 + mouse 1 + Oryx raw HID 2 +
   steno 3 = 7). Turning on NKRO, console, WebUSB or media keys needs one freed first.
+- **113 (latest):** layer 6: the empty key under L is Word (Super+l,
+  kwm opens the steno word adder as a scratchpad). Mouse layer: the key
+  under `$` is the power key (KC_PWR, like a laptop's: elogind decides
+  what it does; the same press wakes a sleeping computer). While USB is
+  suspended (computer off or asleep) the lights stay on, very dim (PC_OFF_LEVEL in
+  keymap.c); config.h has NO_SUSPEND_POWER_DOWN for it. Not tried on the
+  keyboard yet.

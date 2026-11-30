@@ -207,6 +207,11 @@ enum Combos {
  * programmed in process_record_user() in section 9. CUSTOM_SAFE_RANGE has
  * already been moved past all the library keycodes by the includes above.
  */
+// Set while the computer is off or asleep (USB suspended); see section 9.
+static bool pc_off = false;
+// How bright the keys are then, 0..255 (very dim).
+#define PC_OFF_LEVEL 6
+
 enum custom_keycodes {
     // Bracket pairs (both bracket keys of a pair pressed together)
     PAIR_PAREN = CUSTOM_SAFE_RANGE,   // ()
@@ -711,7 +716,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * tune this with the ACCEL_ numbers in section 7.
      */
     [L_MOUSE] = LAYOUT_moonlander(
-        _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
+        _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, KC_PWR,
         _______, _______, _______, _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______, _______,
         _______, CTRL_0,  ALT_0,   WIN_0,   _______, _______, _______,      _______, _______, ACC_L,   ACC_D,   ACC_U,   ACC_R,   _______,
         _______, _______, _______, _______, _______, _______,               _______, KC_WH_L, KC_WH_D, KC_WH_U, KC_WH_R, _______,
@@ -1087,8 +1092,27 @@ static void type_ellipsis(bool add_space) {
 
 // Draw the layer colours on top of the normal backlight.
 bool rgb_matrix_indicators_user(void) {
+    if (pc_off) {
+        // The computer is off or asleep: every key a very dim white.
+        rgb_matrix_set_color_all(PC_OFF_LEVEL, PC_OFF_LEVEL, PC_OFF_LEVEL);
+        return false;
+    }
     color_rgb_matrix_indicators();
     return true;
+}
+
+// USB suspend means the computer is off or asleep (the board is still
+// powered by the USB port). config.h has NO_SUSPEND_POWER_DOWN, so QMK
+// does not switch the lights off; while suspended this runs over and
+// over, and we keep drawing the dim lights ourselves. A key press still
+// wakes the computer, as it does anywhere else (the power key too).
+void suspend_power_down_user(void) {
+    pc_off = true;
+    rgb_matrix_task();
+}
+
+void suspend_wakeup_init_user(void) {
+    pc_off = false;
 }
 
 // Runs once at power-up. Switches the backlight on, and if the saved
