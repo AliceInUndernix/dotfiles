@@ -30,20 +30,22 @@ STENO_PROTOCOL = geminipr
 # Mouse movement, wheel and clicks.
 MOUSEKEY_ENABLE = yes
 
-# --- Features left off to save USB endpoints ---
-# The keyboard's chip has only a few USB endpoints (connections to the
-# computer). The steno serial port needs several of them, so features that
-# would take another one stay off. The count works out exactly:
-#   keyboard 1 + mouse 1 + Oryx raw HID 2 + steno serial port 3 = 7
-# so turning on any feature below will break the build or the steno port.
+# --- USB endpoints ---
+# The keyboard's chip has 7 USB endpoints (connections to the computer).
+# The Oryx module is not used any more (see keymap.json), so its raw HID
+# (2 endpoints) is gone. The count is now:
+#   keyboard 1 + mouse 1 + extra keys 1 + steno serial port 3 = 6
+# One endpoint is free. Each feature below that is left off would take
+# one more (NKRO and the extra keys share one), and the build stops
+# with an error if the 7 are ever exceeded.
+# Power, sleep and wake keys (KC_PWR and so on; media keys too):
+EXTRAKEY_ENABLE = yes
 # Debug text output:
 CONSOLE_ENABLE = no
-# Browser connection (Oryx live training):
+# Browser connection (was for Oryx live training):
 WEBUSB_ENABLE = no
 # Unlimited simultaneous keys (without it: 6 keys + modifiers):
 NKRO_ENABLE = no
-# Media and volume keys (not in this layout):
-EXTRAKEY_ENABLE = no
 
 # --- Navigator trackpad ---
 # No ZSA Navigator is used. The ZSA Navigator module still expects a pointing

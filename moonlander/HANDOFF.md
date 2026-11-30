@@ -211,12 +211,17 @@ suggest them again without asking:
   with Gentoo's arm-none-eabi-gcc 16 the firmware froze after 3-4 key
   presses on the owner's rev B; the same code built with gcc 13 works.
 - If double letters come back, raise `DEBOUNCE` in `config.h` (15 or 20).
-- USB endpoints are used up exactly (keyboard 1 + mouse 1 + Oryx raw HID 2 +
-  steno 3 = 7). Turning on NKRO, console, WebUSB or media keys needs one freed first.
-- **113 (latest):** layer 6: the empty key under L is Word (Super+l,
+- USB endpoints: 7 on the chip; used: keyboard 1 + mouse 1 + extra keys 1 +
+  steno 3 = 6 (since 113; the Oryx module and its 2 raw HID endpoints are gone).
+- **113:** layer 6: the empty key under L is Word (Super+l,
   kwm opens the steno word adder as a scratchpad). Mouse layer: the key
   under `$` is the power key (KC_PWR, like a laptop's: elogind decides
   what it does; the same press wakes a sleeping computer). While USB is
   suspended (computer off or asleep) the lights stay on, very dim (PC_OFF_LEVEL in
   keymap.c); config.h has NO_SUSPEND_POWER_DOWN for it. Not tried on the
   keyboard yet.
+- **After 113 (latest):** the Oryx module is dropped (keymap.json, and
+  ORYX_CONFIGURATOR / FIRMWARE_VERSION in config.h). That frees its 2 USB
+  endpoints; EXTRAKEY_ENABLE is now yes, so the power key (KC_PWR) really
+  reaches the computer. Keymapp's live features no longer work; flashing
+  does. Not built or tried on the keyboard yet.
