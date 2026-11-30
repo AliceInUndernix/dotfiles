@@ -303,7 +303,7 @@ enum custom_keycodes {
 // D_SHOT (plain Print, Flameshot's picker) is an own keycode in section 2,
 // because it has to let go of the held Super for a moment. It is not on
 // the layer any more (version 112), nor is D_TMUX.
-#define D_WORD  DWM_MOD(KC_L)            // steno word adder, steno -W (Super+l)
+#define D_WORD  DWM_MOD(KC_L)            // steno word adder: scratchpad, steno -W (Super+l)
 #define D_TMUX  DWM_MOD(KC_X)            // tmux (unused since v112)
 
 // Focus, stack and master area. Hold Shift with Next / Prev to MOVE the
