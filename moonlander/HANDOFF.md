@@ -9,8 +9,8 @@ libraries come from. This file adds the background and the history.
 
 | Path | What it is |
 |---|---|
-| `canary/keymap.c` | **Latest layout (version 112)** |
-| `canary/config.h` | Latest config (version 112): debounce, RGB, audio, combo limits |
+| `canary/keymap.c` | **Latest layout (version 113)** |
+| `canary/config.h` | Latest config (version 113): debounce, RGB, audio, combo limits |
 | `canary/rules.mk` | Latest build features (version 112): steno, mouse keys, USB endpoints |
 | `knowledge/canary/` | The first working canary keymap, kept as reference |
 | `knowledge/inspiration.md` | Link to the inspiration: https://github.com/optozorax/moonlander |
@@ -184,7 +184,7 @@ suggest them again without asking:
   shifted key is down no longer leaves Shift held with nothing to
   release it. Before, the computer could type capitals until Caps Lock
   was pressed (Shift + Caps Lock gives small letters). No key moved.
-- **112 (latest):** the window manager is now kwm (the owner's own, in
+- **112:** the window manager is now kwm (the owner's own, in
   place of dwm), and each key of layer 6 sends the letter that the same
   physical key has on layer 0, with Super held: Menu Super+c, Term
   Super+t, Scr Super+s, STmx Super+r, Tile Super+p, Mono Super+y, Bar
@@ -211,5 +211,24 @@ suggest them again without asking:
   with Gentoo's arm-none-eabi-gcc 16 the firmware froze after 3-4 key
   presses on the owner's rev B; the same code built with gcc 13 works.
 - If double letters come back, raise `DEBOUNCE` in `config.h` (15 or 20).
-- USB endpoints are used up exactly (keyboard 1 + mouse 1 + Oryx raw HID 2 +
-  steno 3 = 7). Turning on NKRO, console, WebUSB or media keys needs one freed first.
+- USB endpoints: 7 on the chip; used: keyboard 1 + shared (mouse, extra
+  keys, NKRO) 1 + steno 3 = 5 (the Oryx module and its 2 raw HID endpoints are
+  gone, and the mouse shares the extra keys' endpoint).
+- **113:** layer 6: the empty key under L is Word (Super+l,
+  kwm opens the steno word adder as a scratchpad). Mouse layer: the key
+  under `$` is the power key (KC_PWR, like a laptop's: elogind decides
+  what it does; the same press wakes a sleeping computer). While USB is
+  suspended (computer off or asleep) the lights stay on, very dim (PC_OFF_LEVEL in
+  keymap.c); config.h has NO_SUSPEND_POWER_DOWN for it. Not tried on the
+  keyboard yet.
+- **After 113 (latest):** the Oryx module is dropped (keymap.json, and
+  ORYX_CONFIGURATOR / FIRMWARE_VERSION in config.h). That frees its 2 USB
+  endpoints; EXTRAKEY_ENABLE is now yes, so the power key (KC_PWR) really
+  reaches the computer. Keymapp's live features no longer work; flashing
+  does. The mouse is on the shared endpoint (MOUSE_SHARED_EP = yes;
+  ZSA's board file has it off), so 2 endpoints are free. NKRO is on
+  (NKRO_ENABLE, FORCE_NKRO) and rides on the shared endpoint too. Built
+  for revb with ARM gcc 13.2 (2026-11-30, no warnings; endpoint numbers
+  checked: keyboard 1, shared 2, steno 3-5). The dim lights while the
+  computer is off (from 113) are gone again: QMK switches the lights off
+  while USB is suspended, as before 113. Not tried on the keyboard yet.

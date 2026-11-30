@@ -11,11 +11,11 @@
 
 #pragma once
 
-/* --- ZSA / Oryx ----------------------------------------------------------
- * Lets ZSA's tools (Oryx, Keymapp) recognise and talk to the keyboard. */
-#define ORYX_CONFIGURATOR
-// FIRMWARE_VERSION is the layout id Oryx gave the base layout; leave it as is.
-#define FIRMWARE_VERSION u8"xbJpL/wy5xo"
+/* --- NKRO ----------------------------------------------------------------
+ * Send any number of keys at once from power-up (NKRO_ENABLE in rules.mk),
+ * not only after a toggle key. BIOS menus that only know 6-key mode still
+ * get it: QMK falls back by itself. */
+#define FORCE_NKRO
 
 /* --- Key debounce (fixes "double taps") ---------------------------------
  * When a switch closes or opens, its metal contacts bounce for a few
