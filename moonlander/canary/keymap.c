@@ -302,8 +302,8 @@ enum custom_keycodes {
 #define D_SUSP  LCTL(LSFT(KC_X))         // suspend (Super+Ctrl+Shift+x)
 // D_SHOT (plain Print, Flameshot's picker) is an own keycode in section 2,
 // because it has to let go of the held Super for a moment. It is not on
-// the layer any more (version 112), nor are D_WORD and D_TMUX.
-#define D_WORD  DWM_MOD(KC_Y)            // steno word adder, steno -W (unused since v112)
+// the layer any more (version 112), nor is D_TMUX.
+#define D_WORD  DWM_MOD(KC_L)            // steno word adder: scratchpad, steno -W (Super+l)
 #define D_TMUX  DWM_MOD(KC_X)            // tmux (unused since v112)
 
 // Focus, stack and master area. Hold Shift with Next / Prev to MOVE the
@@ -685,7 +685,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      */
     [L_DWM] = LAYOUT_moonlander(
         D_QUIT,  KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
-        KC_NO,   D_TFLT,  KC_NO,   D_MONO,  D_TILE,  D_BAR,   KC_NO,        KC_NO,   D_STKY,  D_NMAI,  D_MONN,  D_MONP,  D_NMAD,  KC_NO,
+        KC_NO,   D_TFLT,  D_WORD,  D_MONO,  D_TILE,  D_BAR,   KC_NO,        KC_NO,   D_STKY,  D_NMAI,  D_MONN,  D_MONP,  D_NMAD,  KC_NO,
         D_LOCK,  D_RUN,   D_SCRT,  D_SCRN,  D_TERM,  KC_NO,   KC_NO,        KC_NO,   D_ZOOM,  D_MSTS,  D_FOCN,  D_FOCP,  D_MSTG,  D_KILL,
         D_SUSP,  D_TAG6,  D_TAG7,  D_TAG8,  D_TAG9,  D_ALL,                 D_TAG5,  D_TAG4,  D_TAG3,  D_TAG2,  D_TAG1,  KC_NO,
         _______, _______, _______, _______, _______, _______,               _______, _______, _______, _______, _______, _______,
