@@ -229,4 +229,6 @@ suggest them again without asking:
   ZSA's board file has it off), so 2 endpoints are free. NKRO is on
   (NKRO_ENABLE, FORCE_NKRO) and rides on the shared endpoint too. Built
   for revb with ARM gcc 13.2 (2026-11-30, no warnings; endpoint numbers
-  checked: keyboard 1, shared 2, steno 3-5). Not tried on the keyboard yet.
+  checked: keyboard 1, shared 2, steno 3-5). The dim lights while the
+  computer is off (from 113) are gone again: QMK switches the lights off
+  while USB is suspended, as before 113. Not tried on the keyboard yet.
