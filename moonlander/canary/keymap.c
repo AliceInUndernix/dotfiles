@@ -654,7 +654,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * home     LSft a    s    d    f    g    h        PgDn j    k    l    ;    '    \
      * bottom   LAlt z    x    c    v    b                  n    m    ,    .    /    Up
      * lower    __   __   Game `    __  [LCtl]     [RAlt] __   __   Left Down Rght
-     * thumbs                  Spc  Ent  Ins         RSft RCtl Del
+     * thumbs                  Spc  Ent  RSft        Ins  RCtl Del
      *   (__ = the layer key of layer 0: RGB, Fn, Mse, DWM, Tmux)
      *
      *   Game  leaves the game layer (the same key that switches it on)
@@ -672,7 +672,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,         KC_PGDN, KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, KC_BSLS,
         KC_LALT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_UP,
         _______, _______, TG(L_GAME), KC_GRV, _______, KC_LCTL,             KC_RALT, _______, _______, KC_LEFT, KC_DOWN, KC_RGHT,
-                                            KC_SPC,  KC_ENT,  KC_INS,       KC_RSFT, KC_RCTL, KC_DEL
+                                            KC_SPC,  KC_ENT,  KC_RSFT,      KC_INS,  KC_RCTL, KC_DEL
     ),
 
     /*
