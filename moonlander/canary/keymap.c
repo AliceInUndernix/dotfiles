@@ -651,10 +651,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      *
      * number   Esc  1    2    3    4    5    6        7    8    9    0    -    =    Bksp
      * top      Tab  q    w    e    r    t    y        PgUp u    i    o    p    [    ]
-     * home     LSft a    s    d    f    g    h        PgDn j    k    l    ;    '    \
+     * home     Ent  a    s    d    f    g    h        PgDn j    k    l    ;    '    \
      * bottom   LAlt z    x    c    v    b                  n    m    ,    .    /    Up
-     * lower    __   __   Game `    __  [LCtl]     [RAlt] __   __   Left Down Rght
-     * thumbs                  Spc  Ent  RSft        Ins  RCtl Del
+     * lower    __   __   Game `    __  [RSft]     [RAlt] __   __   Left Down Rght
+     * thumbs                  Spc  LSft LCtl        Ins  RCtl Del
      *   (__ = the layer key of layer 0: RGB, Fn, Mse, DWM, Tmux)
      *
      *   Game  leaves the game layer (the same key that switches it on)
@@ -669,10 +669,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [L_GAME] = LAYOUT_moonlander(
         KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,         KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,         KC_PGUP, KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC,
-        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,         KC_PGDN, KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, KC_BSLS,
+        KC_ENT,  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,         KC_PGDN, KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, KC_BSLS,
         KC_LALT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_UP,
-        _______, _______, TG(L_GAME), KC_GRV, _______, KC_LCTL,             KC_RALT, _______, _______, KC_LEFT, KC_DOWN, KC_RGHT,
-                                            KC_SPC,  KC_ENT,  KC_RSFT,      KC_INS,  KC_RCTL, KC_DEL
+        _______, _______, TG(L_GAME), KC_GRV, _______, KC_RSFT,             KC_RALT, _______, _______, KC_LEFT, KC_DOWN, KC_RGHT,
+                                            KC_SPC,  KC_LSFT, KC_LCTL,      KC_INS,  KC_RCTL, KC_DEL
     ),
 
     /*
