@@ -2,7 +2,7 @@
  * ==========================================================================
  *  ZSA Moonlander (rev B), keymap "canary"
  *  Canary letter layout, built on optozorax's keymap libraries.
- *  Version 112 (the latest; earlier drafts were numbered 75..97, and 98
+ *  Version 114 (the latest; earlier drafts were numbered 75..97, and 98
  *  was dropped).
  * ==========================================================================
  *
@@ -39,20 +39,26 @@
  *   3  L_RU_S   unused, reserved by lang_shift
  *   4  L_RED    HOLD left thumb 2: brackets, arrows, digits      red
  *   5  L_STENO  TAP left thumb 3 to switch on, tap again to leave goldenrod
- *   6  L_DWM    HOLD the right lower-row key next to Alt (Super is
+ *   6  L_GAME   TAP the left lower-row key next to Fn to switch on,
+ *               tap again to leave: every key is a plain key
+ *               for binding in games                            violet
+ *   7  L_DWM    HOLD the right lower-row key next to Alt (Super is
  *               held too): dwm window manager shortcuts         magenta
- *   7  L_MOUSE  HOLD the left lower-row key next to Ctrl:
+ *   8  L_MOUSE  HOLD the left lower-row key next to Ctrl:
  *               mouse pointer, wheel and clicks                 green
- *   8  L_RGB    TAP the far-left lower-row key to switch on, tap again
+ *   9  L_RGB    TAP the far-left lower-row key to switch on, tap again
  *               (or the top-left key) to leave: backlight settings yellow
- *   9  L_TMUX   HOLD the right lower-row key next to DWM: tmux,
+ *  10  L_TMUX   HOLD the right lower-row key next to DWM: tmux,
  *               each key types Ctrl-b and then one of tmux's
  *               default keys                                    cyan
- *  10 L_FKEYS  HOLD the left lower-row key next to RGB: F1..F24    blue
+ *  11  L_FKEYS  HOLD the left lower-row key next to RGB: F1..F24    blue
  *
  *   Layers 2 and 3 only exist because the lang_shift library always uses
  *   layers 0..3 for itself (English, English+Shift, Russian, Russian+Shift).
  *   That is why our own layers start at 4.
+ *
+ *   The game layer sits below the layers you hold (kwm, mouse, backlight,
+ *   tmux, Fn), so those still work while it is on (version 114).
  *
  *   When several layers are on, the highest number wins. A key marked
  *   _______ (transparent) on a layer does what it does on the next layer
@@ -146,11 +152,12 @@ enum Layers {
     L_RU_S,     // 3: unused (reserved by lang_shift)
     L_RED,      // 4: brackets, arrows, digits
     L_STENO,    // 5: steno (GeminiPR)
-    L_DWM,      // 6: dwm window manager shortcuts
-    L_MOUSE,    // 7: mouse
-    L_RGB,      // 8: backlight settings
-    L_TMUX,     // 9: tmux (Ctrl-b + a default tmux key)
-    L_FKEYS,    // 10: function keys F1..F24
+    L_GAME,     // 6: game keys (every key a plain key)
+    L_DWM,      // 7: dwm window manager shortcuts
+    L_MOUSE,    // 8: mouse
+    L_RGB,      // 9: backlight settings
+    L_TMUX,     // 10: tmux (Ctrl-b + a default tmux key)
+    L_FKEYS,    // 11: function keys F1..F24
 };
 
 /*
@@ -500,10 +507,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * top      _    w    l    y    p    b    --       --   z    f    o    u    :    -
      * home     1Sh  c    r    s    t    g    --       --   m    n    e    i    a    1Sh
      * bottom   --   q    j    v    d    k                 x    h    ,    .    /    |
-     * lower    RGB  Fn   --   --   Mse  [Ctrl]      [Alt] DWM  Tmux --   --   --
+     * lower    RGB  Fn   Game --   Mse  [Ctrl]      [Alt] DWM  Tmux --   --   --
      * thumbs                  Spc  Red  Steno       Shift Tab  Bksp
      *
      *   Fn    hold: function key layer (F1..F24)
+     *   Game  tap: game layer on (tap it again to leave)
      *   1Sh   one-time Shift: the next key you press is shifted
      *   RGB   tap: backlight layer on/off           Mse  hold: mouse layer
      *   DWM   hold: Super + dwm layer               Red  hold: red layer
@@ -529,7 +537,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         EN_UNDS, EN_W,    EN_L,    EN_Y,    EN_P,    EN_B,    KC_NO,        KC_NO,   EN_Z,    EN_F,    EN_O,    EN_U,    EN_COLN, EN_MINS,
         SFT_N_O, EN_C,    EN_R,    EN_S,    EN_T,    EN_G,    KC_NO,        KC_NO,   EN_M,    EN_N,    EN_E,    EN_I,    EN_A,    SFT_N_O,
         KC_NO,   EN_Q,    EN_J,    EN_V,    EN_D,    EN_K,                  EN_X,    EN_H,    EN_COMM, EN_DOT,  CMB_SLS, CMB_PIP,
-        CMB_RGB, MO(L_FKEYS), KC_NO, KC_NO, MO(L_MOUSE), CMB_CTL,           CMB_ALT, CMB_DWM, MO(L_TMUX), KC_NO, KC_NO,   KC_NO,
+        CMB_RGB, MO(L_FKEYS), TG(L_GAME), KC_NO, MO(L_MOUSE), CMB_CTL,      CMB_ALT, CMB_DWM, MO(L_TMUX), KC_NO, KC_NO,   KC_NO,
                                             CMB_SPC, CMB_RED, TG(L_STENO), CMB_SFT, CMB_TAB, CMB_BSP
     ),
 
@@ -633,7 +641,42 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LAYER 6: dwm  (hold the right lower-row key next to Alt)
+     * LAYER 6: game  (tap the left lower-row key next to Fn to switch on;
+     *                 tap it again to leave)  Version 114.
+     *
+     * Every key sends a plain key of its own, so a game can bind anything
+     * to any key. No two keys send the same thing. The keys are plain KC_
+     * keys, not combo or EN_ keys, so nothing waits for a chord and
+     * holding a key holds it in the game.
+     *
+     * number   Esc  1    2    3    4    5    6        7    8    9    0    -    =    Bksp
+     * top      Tab  q    w    e    r    t    y        PgUp u    i    o    p    [    ]
+     * home     LSft a    s    d    f    g    h        PgDn j    k    l    ;    '    \
+     * bottom   LAlt z    x    c    v    b                  n    m    ,    .    /    Up
+     * lower    __   __   Game `    __  [LCtl]     [RAlt] __   __   Left Down Rght
+     * thumbs                  Spc  Ent  RSft        Ins  RCtl Del
+     *   (__ = the layer key of layer 0: RGB, Fn, Mse, DWM, Tmux)
+     *
+     *   Game  leaves the game layer (the same key that switches it on)
+     *   The layer keys stay so the other layers work while gaming: hold
+     *   DWM for kwm, Fn for F1..F24, Mse for the mouse, Tmux for tmux; tap
+     *   RGB for the backlight. Those layers are higher than this one, so
+     *   they win while held. The red layer and steno are not reachable
+     *   here (their thumb keys are game keys).
+     *   Letters are the QWERTY letters, on the QWERTY spots, so a game's
+     *   default keys (WASD and so on) are where games expect them.
+     */
+    [L_GAME] = LAYOUT_moonlander(
+        KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,         KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,
+        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,         KC_PGUP, KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC,
+        KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,         KC_PGDN, KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, KC_BSLS,
+        KC_LALT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_UP,
+        _______, _______, TG(L_GAME), KC_GRV, _______, KC_LCTL,             KC_RALT, _______, _______, KC_LEFT, KC_DOWN, KC_RGHT,
+                                            KC_SPC,  KC_ENT,  KC_RSFT,      KC_INS,  KC_RCTL, KC_DEL
+    ),
+
+    /*
+     * LAYER 7: dwm  (hold the right lower-row key next to Alt)
      *
      * Holding the layer key also holds Super (see section 3), so every key
      * here is Super + that key. The window manager is kwm (version 112).
@@ -696,7 +739,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LAYER 7: mouse  (hold the left lower-row key next to Ctrl)
+     * LAYER 8: mouse  (hold the left lower-row key next to Ctrl)
      *
      * The left hand holds the layer key and has modifiers for Ctrl-click
      * etc. The mouse itself is on the right hand.
@@ -723,7 +766,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LAYER 8: backlight  (tap the far-left lower-row key to switch on; tap
+     * LAYER 9: backlight  (tap the far-left lower-row key to switch on; tap
      *                      it again, or the top-left key, to leave)
      *
      * Based on optozorax's "yellow" layer, without the music keys.
@@ -760,7 +803,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LAYER 9: tmux  (hold the right lower-row key next to DWM)
+     * LAYER 10: tmux  (hold the right lower-row key next to DWM)
      *
      * Every key types Ctrl-b and then one of tmux's default keys (section
      * 3, "TMUX KEYS"), so tmux needs no setup for them. Each key sits in
@@ -802,7 +845,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LAYER 10: function keys  (hold the left lower-row key next to RGB)
+     * LAYER 11: function keys  (hold the left lower-row key next to RGB)
      *
      * F1..F10 sit where the red layer has its digits 1..0, and the count
      * goes on up the home row (F11..F20) and the top row (F21..F24).
@@ -845,6 +888,7 @@ const uint8_t PROGMEM layermap[][3] = {
     [L_EN_S]  = {   0,   0, 192 },  // dim white
     [L_RED]   = {   0, 255, 210 },  // red
     [L_STENO] = {  30, 218, 255 },  // goldenrod (deep warm gold)
+    [L_GAME]  = { 192, 255, 255 },  // violet
     [L_DWM]   = { 213, 255, 255 },  // magenta
     [L_MOUSE] = {  76, 255, 255 },  // green
     [L_RGB]   = {  43, 255, 255 },  // yellow

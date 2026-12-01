@@ -232,3 +232,14 @@ suggest them again without asking:
   checked: keyboard 1, shared 2, steno 3-5). The dim lights while the
   computer is off (from 113) are gone again: QMK switches the lights off
   while USB is suspended, as before 113. Not tried on the keyboard yet.
+- **114:** new layer 6, game (violet). Tap the new Game key (left
+  lower row, next to Fn) to switch it on, tap it again to leave. Every
+  key sends a plain key of its own (QWERTY letters on their QWERTY
+  spots, digits, Esc, Tab, Shifts, Ctrls, Alts, arrows, PgUp/PgDn,
+  Ins/Del, punctuation; no two the same), so a game can bind anything
+  to any key. The layer keys RGB, Fn, Mse, DWM and Tmux stay. The
+  layers that are held (kwm, mouse, backlight, tmux, Fn) moved up one
+  number (now 7..11) so they still win over the game layer. layout.html
+  also got two keys that were missing since 113: Word on the kwm layer
+  and Pwr on the mouse layer. Built for revb with ARM gcc 13.2
+  (2026-12-01, no warnings). Not tried on the keyboard yet.
