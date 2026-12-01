@@ -5,7 +5,7 @@
 # rules.mk says which QMK features are built into the firmware.
 # "yes" builds a feature in, "no" leaves it out.
 # Reference: https://docs.qmk.fm/config_options#the-rulesmk-file
-# Version 112. See keymap.c (top comment) and HANDOFF.md for the overview.
+# Version 114. See keymap.c (top comment) and HANDOFF.md for the overview.
 #
 # Comments are kept on their own lines on purpose: in a .mk file, a comment
 # after a value can leave invisible spaces in that value.
@@ -26,7 +26,7 @@ DYNAMIC_MACRO_ENABLE = no
 STENO_ENABLE = yes
 STENO_PROTOCOL = geminipr
 
-# --- Mouse layer (layer 7) ---
+# --- Mouse layer (layer 8) ---
 # Mouse movement, wheel and clicks.
 MOUSEKEY_ENABLE = yes
 # ZSA gives the mouse its own USB endpoint. This puts it on the "shared"
