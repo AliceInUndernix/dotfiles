@@ -13,7 +13,7 @@ SYNOPSIS
     steno -A                           add strokes, asking for each
     steno -W                           add a word: its sound, the
                                        outlines made for it, stroke
-                                       yours (a dwm scratchpad, Mod+y)
+                                       yours (a dwm scratchpad, Mod+l)
     steno -G WORD|-                    the same as text (- : a word a
                                        line on stdin)
     steno -g [-x]                      dotterel-generated.dict: the rules'
@@ -348,7 +348,7 @@ list.
 
 ADDING WORDS (steno -W)
 
-Mod+y in dwm (the Word key on the Moonlander's dwm layer) opens it as
+Mod+l in dwm (the Word key on the Moonlander's dwm layer) opens it as
 a scratchpad: st -t stenoword -e steno -W. It asks the running engine
 for the last word you wrote, so fingerspell a word, open it and the
 word is there, looked up. A capital that only starts a sentence goes

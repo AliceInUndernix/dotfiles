@@ -82,22 +82,22 @@ static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() 
 static const char *dmenucmd[] = { "dmenu_apps", "-m", dmenumon, NULL };
 static const char *termcmd[]  = { "st", NULL };
 /* scratchpads: floating st windows that show/hide on any tag, found by
- * their title. Mod+` runs tmux session "scratchpad" (attaches if it
+ * their title. Mod+r runs tmux session "scratchpad" (attaches if it
  * exists, else starts it, so closing the window keeps the shells;
- * separate from Mod+x's sessions). Mod+n is a plain st. */
+ * separate from Mod+x's sessions). Mod+s is a plain st. */
 static const char *sptmuxcmd[] = { "st", "-t", "scratchpad", "-g", "120x34",
 	"-e", "tmux", "new-session", "-A", "-s", "scratchpad", NULL };
 static const char *sptermcmd[] = { "st", "-t", "scratchterm", "-g", "120x34",
 	NULL };
-/* Mod+y: steno's word adder (steno -W) for the last word written; it
+/* Mod+l: steno's word adder (steno -W) for the last word written; it
  * quits once the outline is saved, so the window goes away */
 static const char *spwordcmd[] = { "st", "-t", "stenoword", "-g", "120x34",
 	"-e", "steno", "-W", NULL };
 static const Scratchpad scratchpads[] = {
 	/* title          command */
-	{ "scratchpad",   sptmuxcmd },  /* 0: Mod+` */
-	{ "scratchterm",  sptermcmd },  /* 1: Mod+n */
-	{ "stenoword",    spwordcmd },  /* 2: Mod+y */
+	{ "scratchpad",   sptmuxcmd },  /* 0: Mod+r */
+	{ "scratchterm",  sptermcmd },  /* 1: Mod+s */
+	{ "stenoword",    spwordcmd },  /* 2: Mod+l */
 };
 static const char *lockcmd[]  = { "slock", NULL };
 /* xss-lock (x/xinitrc) locks with slock before the suspend happens */
@@ -119,52 +119,51 @@ static const char *tmuxcmd[]  = { "st", "-e", "/bin/sh", "-c", "tmux attach || e
 static const char *tmuxnewcmd[] = { "st", "-e", "tmux", "new-session", NULL };
 
 #include "movestack.c"
+/* The keys are the ones kwm has, so the Moonlander's dwm layer (which
+ * sends kwm's keys) works the same in both. Each letter is the letter
+ * of the physical key on the Canary layout. Keys that only dwm has are
+ * on keys kwm leaves free. */
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
-	/* Super+Shift+u, not Super+Shift+Return: on the Moonlander dwm
-	 * layer Shift on a key must never do something else, and Super+
-	 * Return is zoom. The same for lock below (Super+l is setmfact). */
-	{ MODKEY|ShiftMask,             XK_u,      spawn,          {.v = termcmd } },
-	{ MODKEY,                       XK_grave,  togglescratch,  {.ui = 0 } },
-	{ MODKEY,                       XK_n,      togglescratch,  {.ui = 1 } },
-	{ MODKEY,                       XK_y,      togglescratch,  {.ui = 2 } },
+	{ MODKEY,                       XK_c,      spawn,          {.v = dmenucmd } },
+	{ MODKEY,                       XK_t,      spawn,          {.v = termcmd } },
+	{ MODKEY,                       XK_r,      togglescratch,  {.ui = 0 } },
+	{ MODKEY,                       XK_s,      togglescratch,  {.ui = 1 } },
+	{ MODKEY,                       XK_l,      togglescratch,  {.ui = 2 } },
+	{ MODKEY|ShiftMask,             XK_l,      spawn,          {.v = lockcmd } },
+	/* suspend needs Ctrl and Shift too, so a slip cannot suspend */
+	{ MODKEY|ControlMask|ShiftMask, XK_x,      spawn,          {.v = suspendcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
-	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
-	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
-	{ MODKEY|ShiftMask,             XK_j,      movestack,      {.i = +1 } },
-	{ MODKEY|ShiftMask,             XK_k,      movestack,      {.i = -1 } },
-	{ MODKEY,                       XK_i,      incnmaster,     {.i = +1 } },
+	/* pin: the window floats and Mod+e/i skip it (e.g. a video). Mod+z
+	 * pins it on its own tag, Mod+Shift+z on every tag; the same key
+	 * again unpins it */
+	{ MODKEY,                       XK_z,      togglesticky,   {.i = 0 } },
+	{ MODKEY|ShiftMask,             XK_z,      togglesticky,   {.i = 1 } },
+	/* tile, masterdeck: move the border under the focused window up or
+	 * down (the last window of a column moves the one above it) */
+	{ MODKEY|ShiftMask,             XK_n,      movecborder,    {.f = -0.025} },
+	{ MODKEY|ShiftMask,             XK_a,      movecborder,    {.f = +0.025} },
+	{ MODKEY,                       XK_u,      focusmon,       {.i = -1 } },
+	{ MODKEY,                       XK_o,      focusmon,       {.i = +1 } },
+	{ MODKEY|ShiftMask,             XK_u,      tagmon,         {.i = -1 } },
+	{ MODKEY|ShiftMask,             XK_o,      tagmon,         {.i = +1 } },
+	{ MODKEY,                       XK_e,      focusstack,     {.i = +1 } },
+	{ MODKEY,                       XK_i,      focusstack,     {.i = -1 } },
+	{ MODKEY|ShiftMask,             XK_e,      movestack,      {.i = +1 } },
+	{ MODKEY|ShiftMask,             XK_i,      movestack,      {.i = -1 } },
+	{ MODKEY,                       XK_f,      incnmaster,     {.i = +1 } },
 	{ MODKEY,                       XK_d,      incnmaster,     {.i = -1 } },
-	{ MODKEY,                       XK_h,      setmfact,       {.f = -0.05} },
-	{ MODKEY,                       XK_l,      setmfact,       {.f = +0.05} },
-	/* tile, masterdeck: Shift+h/l move the border under the focused
-	 * window up/down (the last window of a column moves the one above
-	 * it), by 1/40 of the column. resetcfacts gives every window an
-	 * equal share again; it has no key yet. */
-	{ MODKEY|ShiftMask,             XK_h,      movecborder,    {.f = -0.025} },
-	{ MODKEY|ShiftMask,             XK_l,      movecborder,    {.f = +0.025} },
+	{ MODKEY,                       XK_n,      setmfact,       {.f = -0.05} },
+	{ MODKEY,                       XK_a,      setmfact,       {.f = +0.05} },
+	{ MODKEY,                       XK_m,      zoom,           {0} },
 	{ MODKEY,                       XK_Return, zoom,           {0} },
 	{ MODKEY,                       XK_Tab,    view,           {0} },
-	{ MODKEY|ShiftMask,             XK_c,      killclient,     {0} },
-	{ MODKEY,                       XK_t,      setlayout,      {.v = &layouts[0]} },
-	{ MODKEY,                       XK_f,      setlayout,      {.v = &layouts[1]} },
-	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[2]} },
-	{ MODKEY,                       XK_r,      setlayout,      {.v = &layouts[3]} },
-	{ MODKEY,                       XK_e,      setlayout,      {.v = &layouts[4]} },
-	{ MODKEY,                       XK_space,  setlayout,      {0} },
-	{ MODKEY|ShiftMask,             XK_space,  togglefloating, {0} },
-	/* pin: the window floats and Mod+j/k skip it (e.g. a video). Mod+s
-	 * pins it on its own tag, Mod+Shift+s on every tag; the same key
-	 * again unpins it */
-	{ MODKEY,                       XK_s,      togglesticky,   {.i = 0 } },
-	{ MODKEY|ShiftMask,             XK_s,      togglesticky,   {.i = 1 } },
+	{ MODKEY|ShiftMask,             XK_k,      killclient,     {0} },
+	{ MODKEY,                       XK_p,      setlayout,      {.v = &layouts[0]} },
+	{ MODKEY,                       XK_y,      setlayout,      {.v = &layouts[2]} },
+	{ MODKEY,                       XK_w,      togglefloating, {0} },
 	{ MODKEY,                       XK_0,      view,           {.ui = ~0 } },
 	{ MODKEY|ShiftMask,             XK_0,      tag,            {.ui = ~0 } },
-	{ MODKEY,                       XK_comma,  focusmon,       {.i = -1 } },
-	{ MODKEY,                       XK_period, focusmon,       {.i = +1 } },
-	{ MODKEY|ShiftMask,             XK_comma,  tagmon,         {.i = -1 } },
-	{ MODKEY|ShiftMask,             XK_period, tagmon,         {.i = +1 } },
 	TAGKEYS(                        XK_1,                      0)
 	TAGKEYS(                        XK_2,                      1)
 	TAGKEYS(                        XK_3,                      2)
@@ -174,22 +173,23 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_7,                      6)
 	TAGKEYS(                        XK_8,                      7)
 	TAGKEYS(                        XK_9,                      8)
-	{ MODKEY|ShiftMask,             XK_o,      spawn,          {.v = lockcmd } },
-	/* suspend needs Ctrl and Shift, and no other shortcut uses z, so a
-	 * slip on another key cannot suspend the machine */
-	{ MODKEY|ControlMask|ShiftMask, XK_z,      spawn,          {.v = suspendcmd } },
+	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
+	/* only dwm has these */
+	{ MODKEY|ShiftMask,             XK_w,      setlayout,      {.v = &layouts[1]} },
+	{ MODKEY|ShiftMask,             XK_y,      setlayout,      {.v = &layouts[3]} },
+	{ MODKEY|ShiftMask,             XK_p,      setlayout,      {.v = &layouts[4]} },
+	{ MODKEY,                       XK_space,  setlayout,      {0} },
 	{ 0,                            XK_Print,  spawn,          {.v = shotcmd } },
 	{ MODKEY,                       XK_Print,  spawn,          {.v = fullshotcmd } },
-	{ MODKEY,                       XK_w,      spawn,          {.v = icecatcmd } },
-	{ MODKEY|ShiftMask,             XK_w,      spawn,          {.v = chromiumcmd } },
-	{ MODKEY,                       XK_a,      spawn,          {.v = mixercmd } },
+	{ MODKEY,                       XK_v,      spawn,          {.v = icecatcmd } },
+	{ MODKEY|ShiftMask,             XK_v,      spawn,          {.v = chromiumcmd } },
+	{ MODKEY,                       XK_g,      spawn,          {.v = mixercmd } },
 	{ MODKEY,                       XK_Escape, spawn,          {.v = topcmd } },
 	/* with Shift too: it works while a Shift is stuck */
 	{ MODKEY,                       XK_BackSpace, spawn,       {.v = unstickcmd } },
 	{ MODKEY|ShiftMask,             XK_BackSpace, spawn,       {.v = unstickcmd } },
 	{ MODKEY,                       XK_x,      spawn,          {.v = tmuxcmd } },
 	{ MODKEY|ShiftMask,             XK_x,      spawn,          {.v = tmuxnewcmd } },
-	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
 	/* restart dwm in place (e.g. after ./install.sh dwm): windows keep their
 	 * tags, order and layouts. From a terminal: dwm restart */
 	{ MODKEY|ControlMask|ShiftMask, XK_r,      restart,        {0} },
