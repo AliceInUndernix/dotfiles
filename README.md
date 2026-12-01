@@ -35,7 +35,7 @@ are tests.
 | `dwm/` | dwm 6.8 (window manager), patched | `~/.system/bin/dwm` |
 | `st/` | st 0.9.3 (terminal): scrollback, Symbols Nerd Font for icons | `~/.system/bin/st` |
 | `dmenu/` | dmenu 5.4 (launcher), `dmenu_apps` and its list `apps` | `~/.system/bin/dmenu`, `~/.system/config/dmenu/apps` |
-| `slock/` | slock 1.7 (screen locker): Mod+Shift+o locks, Mod+Ctrl+Shift+z suspends | `~/.system/bin/slock` (root's, setuid) |
+| `slock/` | slock 1.7 (screen locker): Mod+Shift+l locks, Mod+Ctrl+Shift+x suspends | `~/.system/bin/slock` (root's, setuid) |
 | `nvim/` | Neovim 0.11+ config, no plugin manager (`nvim/README.md`) | `~/.system/config/nvim`, `~/.system/bin/vim` -> nvim |
 | `tmux/` | tmux, close to its defaults | `~/.system/config/tmux/tmux.conf` |
 | `ksh/` | Korn shell: `profile`, `kshrc`, and `termcheck` (why a terminal shows no prompt) | `~/.profile`, `~/.system/config/ksh/kshrc`; ksh is the login shell of the user and root |
